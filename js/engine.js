@@ -309,3 +309,12 @@ function getCodeTotals() {
 
   return totals;
 }
+
+function getCodeTotals() {
+
+  const totals = {};
+
+  ...
+
+  return totals;
+}
