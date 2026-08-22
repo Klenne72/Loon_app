@@ -150,6 +150,7 @@ function renderRows() {
 
   bindInputs();
   renderTotals();
+  renderMonthTotals();
   if (typeof save === "function") save();
 }
 
@@ -400,6 +401,35 @@ function renderCurrentIndexInfo() {
     return;
   }
 
-  el.textContent =
+    el.textContent =
     `Loonmatrix actief sinds: ${date}`;
 }
+function renderMonthTotals() {
+
+  const el =
+    document.getElementById("pluginControls");
+
+  if (!el) return;
+
+  const totals = getCodeTotals();
+
+  el.innerHTML =
+  Object.values(totals)
+    .map(row => `
+      <div class="month-total-row">
+
+        <strong>${row.code}</strong>
+
+        <span>${row.label}</span>
+
+        <div>
+          ${row.days} dagen
+          •
+          ${nfmt(row.hours)} uren
+        </div>
+
+      </div>
+    `)
+    .join("");
+}
+

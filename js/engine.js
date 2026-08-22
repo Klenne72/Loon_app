@@ -82,33 +82,20 @@ function getDateContext(dateStr) {
 // ------------------------------------------------------
 
 function getIndexFactorForMonth(month) {
-  if (
-    typeof adminSettings !== "undefined" &&
-    adminSettings.indexFactor != null
-  ) {
-    return parseNum(adminSettings.indexFactor);
-  }
-
   return 1;
 }
-
 
 // ------------------------------------------------------
 // Uurloon bepalen
 // ------------------------------------------------------
 
 function usedRate(rule) {
-  const matrixFactor = getIndexFactorForMonth(state.month);
 
   if (rule.wageSource === "matrix") {
-    const base = getSelectedMatrixRate();
-
-    // Matrix wordt geïndexeerd
-    return base * matrixFactor;
+    return getSelectedMatrixRate();
   }
 
   if (rule.wageSource === "gul") {
-    // GUL wordt bewust NIET geïndexeerd
     return state.gul;
   }
 
@@ -130,7 +117,7 @@ function getShiftPctSource(context) {
       return adminSettings.saturdayShiftPct;
     }
 
-    return shiftPct.saturday;
+    return DEFAULT_SHIFT_PCT.saturday;
   }
 
   if (
@@ -140,7 +127,7 @@ function getShiftPctSource(context) {
     return adminSettings.weekdayShiftPct;
   }
 
-  return shiftPct.weekday;
+ return DEFAULT_SHIFT_PCT.weekday;
 }
 
 
@@ -250,3 +237,63 @@ function runPlugin(id, ctx, fn) {
   fn(ctx);
   ctx.res.plugins.push(id);
 }
+
+// ======================================================
+// CODE TOTALS
+// Maandtotalen per dagcode
+// ======================================================
+
+function getCodeTotals() {
+
+  const totals = {};
+
+  for (const [key, entry] of Object.entries(state.entries)) {
+
+    if (!entry.code) continue;
+
+    const code = entry.code;
+
+    if (!totals[code]) {
+
+      totals[code] = {
+        code,
+
+        label:
+          dayCodeRules?.[code]?.label || "",
+
+        days: 0,
+
+        hours: 0,
+
+        basisloon: 0,
+
+        ploegenpremie: 0,
+
+        vastePremie: 0,
+
+        extraPremies: 0,
+
+        dagtotaal: 0
+      };
+    }
+
+    const res = calculateDay(entry, key);
+
+    totals[code].days += 1;
+
+    totals[code].hours += parseNum(entry.hours);
+
+    totals[code].basisloon += res.basisloon || 0;
+
+    totals[code].ploegenpremie += res.ploegenpremie || 0;
+
+    totals[code].vastePremie += res.vastePremie || 0;
+
+    totals[code].extraPremies += res.extraPremies || 0;
+
+    totals[code].dagtotaal += res.dagtotaal || 0;
+  }
+
+  return totals;
+}
+
