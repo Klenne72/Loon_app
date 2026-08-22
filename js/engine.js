@@ -130,7 +130,7 @@ function getShiftPctSource(context) {
       return adminSettings.saturdayShiftPct;
     }
 
-    return shiftPct.saturday;
+    return DEFAULT_SHIFT_PCT.saturday;
   }
 
   if (
@@ -140,7 +140,7 @@ function getShiftPctSource(context) {
     return adminSettings.weekdayShiftPct;
   }
 
-  return shiftPct.weekday;
+ return DEFAULT_SHIFT_PCT.weekday;
 }
 
 
