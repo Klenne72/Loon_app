@@ -250,3 +250,62 @@ function runPlugin(id, ctx, fn) {
   fn(ctx);
   ctx.res.plugins.push(id);
 }
+
+// ======================================================
+// CODE TOTALS
+// Maandtotalen per dagcode
+// ======================================================
+
+function getCodeTotals() {
+
+  const totals = {};
+
+  for (const [key, entry] of Object.entries(state.entries)) {
+
+    if (!entry.code) continue;
+
+    const code = entry.code;
+
+    if (!totals[code]) {
+
+      totals[code] = {
+        code,
+
+        label:
+          dayCodeRules?.[code]?.label || "",
+
+        days: 0,
+
+        hours: 0,
+
+        basisloon: 0,
+
+        ploegenpremie: 0,
+
+        vastePremie: 0,
+
+        extraPremies: 0,
+
+        dagtotaal: 0
+      };
+    }
+
+    const res = calculateDay(entry, key);
+
+    totals[code].days += 1;
+
+    totals[code].hours += parseNum(entry.hours);
+
+    totals[code].basisloon += res.basisloon || 0;
+
+    totals[code].ploegenpremie += res.ploegenpremie || 0;
+
+    totals[code].vastePremie += res.vastePremie || 0;
+
+    totals[code].extraPremies += res.extraPremies || 0;
+
+    totals[code].dagtotaal += res.dagtotaal || 0;
+  }
+
+  return totals;
+}
