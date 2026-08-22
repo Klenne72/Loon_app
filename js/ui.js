@@ -150,6 +150,7 @@ function renderRows() {
 
   bindInputs();
   renderTotals();
+  renderMonthTotals();
   if (typeof save === "function") save();
 }
 
