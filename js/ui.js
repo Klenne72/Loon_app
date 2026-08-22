@@ -414,16 +414,22 @@ function renderMonthTotals() {
   const totals = getCodeTotals();
 
   el.innerHTML =
-    Object.values(totals)
-      .map(row => `
-        <div class="month-total-row">
-          <strong>${row.code}</strong>
+  Object.values(totals)
+    .map(row => `
+      <div class="month-total-row">
 
+        <strong>${row.code}</strong>
+
+        <span>${row.label}</span>
+
+        <div>
           ${row.days} dagen
-
+          •
           ${nfmt(row.hours)} uren
         </div>
-      `)
-      .join("");
+
+      </div>
+    `)
+    .join("");
 }
 
