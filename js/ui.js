@@ -400,6 +400,8 @@ function renderCurrentIndexInfo() {
     return;
   }
 
+  const totals = getCodeTotals();
+
   el.textContent =
     `Loonmatrix actief sinds: ${date}`;
 }
