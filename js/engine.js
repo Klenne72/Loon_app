@@ -82,33 +82,20 @@ function getDateContext(dateStr) {
 // ------------------------------------------------------
 
 function getIndexFactorForMonth(month) {
-  if (
-    typeof adminSettings !== "undefined" &&
-    adminSettings.indexFactor != null
-  ) {
-    return parseNum(adminSettings.indexFactor);
-  }
-
   return 1;
 }
-
 
 // ------------------------------------------------------
 // Uurloon bepalen
 // ------------------------------------------------------
 
 function usedRate(rule) {
-  const matrixFactor = getIndexFactorForMonth(state.month);
 
   if (rule.wageSource === "matrix") {
-    const base = getSelectedMatrixRate();
-
-    // Matrix wordt geïndexeerd
-    return base * matrixFactor;
+    return getSelectedMatrixRate();
   }
 
   if (rule.wageSource === "gul") {
-    // GUL wordt bewust NIET geïndexeerd
     return state.gul;
   }
 
