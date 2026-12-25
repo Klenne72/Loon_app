@@ -99,20 +99,18 @@ if (resizer) {
 }
   
 // ======================================================
-// TOOLBAR ACTIES
+// DAGBEREKENING - ACTIES
 // ======================================================
 
-// fullscreen toggle
-const btnFullscreen = $('fullscreenBtn');
-if (btnFullscreen) btnFullscreen.onclick = () =>
-  app.classList.toggle('fullscreen');
-
-// reset maand
+// Reset de ingevoerde gegevens van de maand
 const btnReset = $('resetBtn');
-if (btnReset) btnReset.onclick = () => {
-  state.entries = {};
-  renderRows();
-};
+
+if (btnReset) {
+  btnReset.onclick = () => {
+    state.entries = {};
+    renderRows();
+  };
+}
 
 // ======================================================
 // INIT APP
