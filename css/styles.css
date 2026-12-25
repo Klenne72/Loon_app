@@ -415,14 +415,16 @@
   justify-content: space-between;
 }
 
-/* Resetknop compact houden */
+/* Resetknop */
 .table-title #resetBtn {
   padding: 5px 10px;
   font-size: 0.75rem;
   border-radius: 6px;
   width: auto;
+}
 
-  /* ==========================================
+
+/* ==========================================
    DAGBEREKENING - COMPACT URENVELD
 ========================================== */
 
@@ -432,5 +434,59 @@
   padding: 5px 6px;
   text-align: center;
 }
-  
+
+
+/* ==========================================
+   PLOEG + EXTRA PREMIES
+========================================== */
+
+.shift-extra-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
 }
+
+/* Shiftkeuze */
+.shift-extra-group select {
+  width: 140px;
+  max-width: 100%;
+  padding: 5px;
+}
+
+/* Checkboxen naast elkaar */
+.extra-options {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+}
+
+/* Checkbox met tekst eronder */
+.extra-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Checkbox */
+.extra-option input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tekst onder checkbox */
+.extra-option span {
+  display: block;
+  text-align: center;
+}
+
