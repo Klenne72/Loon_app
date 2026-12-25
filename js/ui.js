@@ -162,16 +162,7 @@ function renderRows() {
       <td>${res.basisloon ? eur(res.basisloon) : ""}</td>
       <td>${res.ploegenpremie ? eur(res.ploegenpremie) : ""}</td>
 
-      <td>
-        <label>
-          <input type="checkbox" data-key="${key}" data-field="mask" ${entry.mask ? "checked" : ""}>
-          Masker
-        </label>
-        <label>
-          <input type="checkbox" data-key="${key}" data-field="lo" ${entry.lo ? "checked" : ""}>
-          L.O.
-        </label>
-      </td>
+      <td></td>
 
       <td>${res.control}</td>
     `;
