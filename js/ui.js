@@ -117,7 +117,7 @@ function renderRows() {
       </td>
 
      <td>
-      ${["FD", "OU"].includes(entry.code) ? `
+      ${["FD", "FF", "OU"].includes(entry.code) ? `
         <select data-key="${key}" data-field="shiftRegime">
         ${shiftOptions}
         </select>
