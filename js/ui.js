@@ -116,13 +116,41 @@ function renderRows() {
         </select>
       </td>
 
-     <td>
-      ${["FD", "FF", "OU"].includes(entry.code) ? `
-        <select data-key="${key}" data-field="shiftRegime">
+    <td>
+  <div class="shift-extra-group">
+
+    ${["FD", "OU"].includes(entry.code) ? `
+      <select data-key="${key}" data-field="shiftRegime">
         ${shiftOptions}
-        </select>
-          ` : ""}
-    </td>
+      </select>
+    ` : ""}
+
+    ${["FF", "FD", "OU"].includes(entry.code) ? `
+
+      <label class="extra-option">
+        <input
+          type="checkbox"
+          data-key="${key}"
+          data-field="mask"
+          ${entry.mask ? "checked" : ""}
+        >
+        Masker
+      </label>
+
+      <label class="extra-option">
+        <input
+          type="checkbox"
+          data-key="${key}"
+          data-field="lo"
+          ${entry.lo ? "checked" : ""}
+        >
+        L.O.
+      </label>
+
+    ` : ""}
+
+  </div>
+</td>
 
       <td>
         <input type="text" data-key="${key}" data-field="hours" value="${entry.hours ?? ""}">
