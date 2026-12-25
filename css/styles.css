@@ -320,3 +320,44 @@
   font-weight: 700;
 }
 
+/* ==========================================
+   MAANDELIJKSE LOONBEREKENING
+========================================== */
+
+/* Nieuwe kaart onder de dagtabel */
+.payroll-summary {
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* Scrollbaar gedeelte van de maandberekening */
+.payroll-summary .table-wrap {
+  max-height: 300px;
+  overflow: auto;
+}
+
+/* Tabelopmaak */
+#payrollSummaryTable {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+/* Kolomkoppen */
+#payrollSummaryTable th {
+  padding: 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Gegevens */
+#payrollSummaryTable td {
+  padding: 6px 8px;
+  font-size: 0.85rem;
+}
+
+/* Omschrijving links uitlijnen */
+#payrollSummaryTable th:nth-child(2),
+#payrollSummaryTable td:nth-child(2) {
+  text-align: left;
+}
