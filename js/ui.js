@@ -116,11 +116,13 @@ function renderRows() {
         </select>
       </td>
 
-      <td>
+     <td>
+      ${["FD", "OU"].includes(entry.code) ? `
         <select data-key="${key}" data-field="shiftRegime">
-          ${shiftOptions}
+        ${shiftOptions}
         </select>
-      </td>
+          ` : ""}
+    </td>
 
       <td>
         <input type="text" data-key="${key}" data-field="hours" value="${entry.hours ?? ""}">
