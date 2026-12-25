@@ -404,3 +404,21 @@
 .main .content > .table-card .table-title {
   flex-shrink: 0;
 }
+
+/* ==========================================
+   DAGBEREKENING - TITELBALK
+========================================== */
+
+.table-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Resetknop compact houden */
+.table-title #resetBtn {
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  width: auto;
+}
