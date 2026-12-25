@@ -421,4 +421,16 @@
   font-size: 0.75rem;
   border-radius: 6px;
   width: auto;
+
+  /* ==========================================
+   DAGBEREKENING - COMPACT URENVELD
+========================================== */
+
+#payrollTable input[data-field="hours"] {
+  width: 75px;
+  max-width: 75px;
+  padding: 5px 6px;
+  text-align: center;
+}
+  
 }
