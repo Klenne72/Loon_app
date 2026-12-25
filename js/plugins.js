@@ -146,10 +146,16 @@ function calculateDay(entry, dateStr) {
   const rule = dayCodeRules[entry.code];
 
   if (!rule) {
-    let r = newResult(context);
+  const r = newResult(context);
+
+  if (!entry.code) {
+    r.control = "";
+  } else {
     r.control = "Onbekende code";
-    return r;
   }
+
+  return r;
+}
 
   const hours =
     entry.hours === "" || entry.hours == null
