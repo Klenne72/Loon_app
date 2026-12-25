@@ -273,7 +273,24 @@
       <button id="resetBtn">Reset maand</button>
     </div>
 
-    <div class="content">
+    <!-- ==========================================
+     CONTENT - RECHTERPANEEL
+========================================== -->
+
+<div class="content">
+
+  <!-- ========================================
+       DAGBEREKENING - BOVENSTE GEDEELTE
+  ======================================== -->
+
+  <div class="table-card">
+
+    <div class="table-title">
+      <span>Dagberekening</span>
+    </div>
+
+    <div class="table-wrap">
+
       <table id="payrollTable">
         <thead>
           <tr>
@@ -289,45 +306,53 @@
             <th>Controle</th>
           </tr>
         </thead>
+
         <tbody id="rows"></tbody>
       </table>
+
     </div>
-  <!-- ==========================================
-     MAANDELIJKSE LOONBEREKENING
-========================================== -->
-
-<div class="table-card payroll-summary">
-
-  <div class="table-title">
-    <span>Maandelijkse loonberekening</span>
-  </div>
-
-  <div class="table-wrap">
-
-    <table id="payrollSummaryTable">
-
-      <thead>
-        <tr>
-          <th>Code</th>
-          <th>Omschrijving</th>
-          <th>Tarief</th>
-          <th>Eenheden</th>
-          <th>Loonfactor</th>
-          <th>Extra %</th>
-          <th>Bedrag</th>
-          <th>Extra bedrag</th>
-        </tr>
-      </thead>
-
-      <tbody id="payrollSummaryRows">
-        <!-- Wordt later gevuld door ui.js -->
-      </tbody>
-
-    </table>
 
   </div>
 
-</div>
+
+  <!-- ========================================
+       MAANDELIJKSE LOONBEREKENING
+       ONDERSTE GEDEELTE
+  ======================================== -->
+
+  <div class="table-card payroll-summary">
+
+    <div class="table-title">
+      <span>Maandelijkse loonberekening</span>
+    </div>
+
+    <div class="table-wrap">
+
+      <table id="payrollSummaryTable">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Omschrijving</th>
+            <th>Tarief</th>
+            <th>Eenheden</th>
+            <th>Loonfactor</th>
+            <th>Extra %</th>
+            <th>Bedrag</th>
+            <th>Extra bedrag</th>
+          </tr>
+        </thead>
+
+        <tbody id="payrollSummaryRows">
+          <!-- Wordt later gevuld door ui.js -->
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div> <!-- EINDE CONTENT -->
   </main>
 </div>
 
