@@ -117,15 +117,16 @@ function renderRows() {
       </td>
 
     <td>
-  <div class="shift-extra-group">
+ <div class="shift-extra-group">
 
-    ${["FD", "OU"].includes(entry.code) ? `
-      <select data-key="${key}" data-field="shiftRegime">
-        ${shiftOptions}
-      </select>
-    ` : ""}
+  ${["FD", "OU"].includes(entry.code) ? `
+    <select data-key="${key}" data-field="shiftRegime">
+      ${shiftOptions}
+    </select>
+  ` : ""}
 
-    ${["FF", "FD", "OU"].includes(entry.code) ? `
+  ${["FF", "FD", "OU"].includes(entry.code) ? `
+    <div class="extra-options">
 
       <label class="extra-option">
         <input
@@ -134,7 +135,7 @@ function renderRows() {
           data-field="mask"
           ${entry.mask ? "checked" : ""}
         >
-        Masker
+        <span>Mask</span>
       </label>
 
       <label class="extra-option">
@@ -144,12 +145,13 @@ function renderRows() {
           data-field="lo"
           ${entry.lo ? "checked" : ""}
         >
-        L.O.
+        <span>L.O.</span>
       </label>
 
-    ` : ""}
+    </div>
+  ` : ""}
 
-  </div>
+</div>
 </td>
 
       <td>
