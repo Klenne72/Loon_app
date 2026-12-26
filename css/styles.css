@@ -490,3 +490,58 @@
   text-align: center;
 }
 
+/* ==========================================
+   NAVIGATIE RECHTERPANEEL
+========================================== */
+
+.main-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--bd);
+}
+
+.main-tab {
+  padding: 9px 18px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: #f8fafc;
+  color: var(--txt);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.main-tab.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+/* Pagina's */
+.main-page {
+  display: none;
+  min-height: 0;
+}
+
+.main-page.active {
+  display: block;
+}
+
+/* Payroll behoudt de bestaande flexindeling */
+#page-payroll.active {
+  display: flex;
+}
+
+/* Archief en Admin */
+#page-archive,
+#page-admin {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+}
+
+.archive-placeholder {
+  padding: 24px;
+  color: var(--mut);
+}
