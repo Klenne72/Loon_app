@@ -518,19 +518,24 @@
   border-color: var(--blue);
 }
 
-/* Pagina's */
-.main-page {
+/* ==========================================
+   RECHTERPANEEL - PAGINAZICHTBAARHEID
+========================================== */
+
+/* Alle rechterpagina's verbergen */
+.main .main-page {
   display: none;
-  min-height: 0;
 }
 
-.main-page.active {
+/* Alleen actieve pagina tonen */
+.main .main-page.active {
   display: block;
 }
 
-/* Payroll behoudt de bestaande flexindeling */
-#page-payroll.active {
+/* Payroll behoudt de 60/40-verdeling */
+.main #page-payroll.active {
   display: flex;
+  flex-direction: column;
 }
 
 /* Archief en Admin */
