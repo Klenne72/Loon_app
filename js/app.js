@@ -18,16 +18,6 @@ document.querySelectorAll('.tab').forEach(btn => {
 
     if (btn.dataset.tab === "admin") {
 
-  // ✅ uren per code tabel
-  if (typeof initSmartHoursAdmin === "function") {
-    initSmartHoursAdmin();
-  }
-
-  // ✅ loonmatrix tonen
-  if (typeof renderAdminLoonMatrix === "function") {
-    renderAdminLoonMatrix();
-  }
-
 }
 
   };
