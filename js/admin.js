@@ -33,15 +33,58 @@ function loadAdminSettings(){const saved=localStorage.getItem(ADMIN_STORE);
                                  adminSettings={...adminSettings,...p,weekdayShiftPct:{...adminSettings.weekdayShiftPct,...(p.weekdayShiftPct||{})},saturdayShiftPct:{...adminSettings.saturdayShiftPct,...(p.saturdayShiftPct||{})}}}catch{}}
 function saveAdminSettings(){localStorage.setItem(ADMIN_STORE,JSON.stringify(adminSettings))}
 
-function initAdmin(){loadAdminSettings();
-                     const toggle=document.getElementById('adminToggle');
-                     const tabBtn=document.getElementById('adminTabBtn');
-                     if(!toggle||!tabBtn)return;
-                     toggle.onchange=()=>{if(toggle.checked){const pwd=prompt('Admin wachtwoord:');
-                              if(pwd===ADMIN_PASSWORD){tabBtn.style.display='inline-block';
-                              bindAdminInputs()}else{alert('Fout wachtwoord');
-                              toggle.checked=false;
-                              tabBtn.style.display='none'}}else{tabBtn.style.display='none'}}}
+function initAdmin() {
+  loadAdminSettings();
+
+  const toggle = document.getElementById("adminToggle");
+  const adminBtn = document.querySelector(
+    '.main-tab[data-page="admin"]'
+  );
+
+  if (!toggle || !adminBtn) return;
+
+  // Admin standaard verborgen
+  toggle.checked = false;
+  adminBtn.style.display = "none";
+
+  toggle.onchange = () => {
+
+    if (toggle.checked) {
+
+      const pwd = prompt("Admin wachtwoord:");
+
+      if (pwd === ADMIN_PASSWORD) {
+
+        adminBtn.style.display = "inline-block";
+
+        if (typeof bindAdminInputs === "function") {
+          bindAdminInputs();
+        }
+
+      } else {
+
+        alert("Fout wachtwoord");
+        toggle.checked = false;
+        adminBtn.style.display = "none";
+
+      }
+
+    } else {
+
+      adminBtn.style.display = "none";
+
+      // Terug naar Payroll wanneer Admin actief was
+      if (adminBtn.classList.contains("active")) {
+
+        const payrollBtn = document.querySelector(
+          '.main-tab[data-page="payroll"]'
+        );
+
+        if (payrollBtn) payrollBtn.click();
+      }
+    }
+  };
+}
 
 function setAdminValue(id,value){const el=document.getElementById(id);
 
