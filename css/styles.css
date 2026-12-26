@@ -261,12 +261,13 @@
   background: #dcfce7;
   color: #166534;
 }
+
 /* ==========================================
-   SMART HOURS - ADMIN RECHTERPANEEL
+   SMART HOURS - RECHTER ADMINPAGINA
 ========================================== */
 
-#adminSmartHoursCard {
-  display: block;
+#page-admin.active #adminSmartHoursCard {
+  display: block !important;
 }
 
 /* TAB VISIBILITY FIX */
