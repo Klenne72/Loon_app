@@ -247,9 +247,10 @@
   background: #dcfce7;
   color: #166534;
 }
+
+
 /* ==========================================
    SMART HOURS - RECHTER ADMINPAGINA
-========================================== */
 
 #page-admin.active #adminSmartHoursCard {
   display: block !important;
