@@ -167,8 +167,25 @@ document.querySelectorAll(".main-tab").forEach(btn => {
     );
 
     if (page) {
-      page.classList.add("active");
+  page.classList.add("active");
+
+  // Admin-inhoud vernieuwen wanneer Admin rechts opent
+  if (btn.dataset.page === "admin") {
+
+    if (typeof bindAdminInputs === "function") {
+      bindAdminInputs();
     }
+
+    if (typeof renderAdminLoonMatrix === "function") {
+      renderAdminLoonMatrix();
+    }
+
+    if (typeof initSmartHoursAdmin === "function") {
+      initSmartHoursAdmin();
+    }
+
+  }
+}
 
   });
 
