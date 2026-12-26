@@ -261,19 +261,69 @@
   <!-- Dit is de balk tussen sidebar en groot paneel-->
 <div class="resizer" id="resizer"></div>
     
-  <!-- MAIN = grote rekenblad dagberekening-->
-    
-  <main class="main">
+<!-- MAIN = rechterpaneel -->
 
-    <button class="btn primary toggle-floating" id="openBtn">⮞</button>
+<main class="main">
 
-    <div class="toolbar">
-      <button id="collapseBtn2">Sidebar</button>
-      <button id="fullscreenBtn">Fullscreen</button>
-      <button id="resetBtn">Reset maand</button>
-    </div>
+  <button class="btn primary toggle-floating" id="openBtn">⮞</button>
 
-    <div class="content">
+  <!-- ==========================================
+       NAVIGATIE RECHTERPANEEL
+  ========================================== -->
+
+  <nav class="main-tabs">
+
+    <button
+      type="button"
+      class="main-tab active"
+      data-page="payroll">
+      Payroll
+    </button>
+
+    <button
+      type="button"
+      class="main-tab"
+      data-page="archive">
+      Maandarchief
+    </button>
+
+    <button
+      type="button"
+      class="main-tab"
+      data-page="admin">
+      Admin
+    </button>
+
+  </nav>
+
+  <!-- ==========================================
+       CONTENT - RECHTERPANEEL
+  ========================================== -->
+
+  <div class="content main-page active" id="page-payroll">
+
+  <!-- ========================================
+       DAGBEREKENING - BOVENSTE GEDEELTE
+  ======================================== -->
+
+  <div class="table-card">
+
+   <div class="table-title">
+
+  <span>Dagberekening</span>
+
+  <button
+    type="button"
+    id="resetBtn"
+    class="btn ghost"
+  >
+    Reset maand
+  </button>
+
+</div>
+
+    <div class="table-wrap">
+
       <table id="payrollTable">
         <thead>
           <tr>
@@ -289,12 +339,90 @@
             <th>Controle</th>
           </tr>
         </thead>
+
         <tbody id="rows"></tbody>
       </table>
+
     </div>
 
+  </div>
+
+
+  <!-- ========================================
+       MAANDELIJKSE LOONBEREKENING
+       ONDERSTE GEDEELTE
+  ======================================== -->
+
+  <div class="table-card payroll-summary">
+
+    <div class="table-title">
+      <span>Maandelijkse loonberekening</span>
+    </div>
+
+    <div class="table-wrap">
+
+      <table id="payrollSummaryTable">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Omschrijving</th>
+            <th>Tarief</th>
+            <th>Eenheden</th>
+            <th>Loonfactor</th>
+            <th>Extra %</th>
+            <th>Bedrag</th>
+            <th>Extra bedrag</th>
+          </tr>
+        </thead>
+
+        <tbody id="payrollSummaryRows">
+          <!-- Wordt later gevuld door ui.js -->
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div> <!-- EINDE CONTENT -->
+  <!-- ========================================
+     MAANDARCHIEF
+======================================== -->
+
+<section class="main-page" id="page-archive">
+  <div class="table-card">
+    <div class="table-title">
+      <span>Maandarchief</span>
+    </div>
+
+    <div class="archive-placeholder">
+      Hier verschijnt later het overzicht
+      van opgeslagen maanden.
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================
+     ADMIN PAGINA
+======================================== -->
+
+<section class="main-page" id="page-admin">
+  <div class="table-card">
+    <div class="table-title">
+      <span>Admin</span>
+    </div>
+
+    <div class="archive-placeholder">
+      Hier komt later het volledige
+      Admin-beheer.
+    </div>
+  </div>
+</section>
   </main>
 </div>
+
 
 
 <!-- ✅ CORRECTE SCRIPT LADEN -->

@@ -99,20 +99,18 @@ if (resizer) {
 }
   
 // ======================================================
-// TOOLBAR ACTIES
+// DAGBEREKENING - ACTIES
 // ======================================================
 
-// fullscreen toggle
-const btnFullscreen = $('fullscreenBtn');
-if (btnFullscreen) btnFullscreen.onclick = () =>
-  app.classList.toggle('fullscreen');
-
-// reset maand
+// Reset de ingevoerde gegevens van de maand
 const btnReset = $('resetBtn');
-if (btnReset) btnReset.onclick = () => {
-  state.entries = {};
-  renderRows();
-};
+
+if (btnReset) {
+  btnReset.onclick = () => {
+    state.entries = {};
+    renderRows();
+  };
+}
 
 // ======================================================
 // INIT APP
@@ -145,3 +143,33 @@ if (btnReset) btnReset.onclick = () => {
 
 })();
 ``
+// ==========================================
+// NAVIGATIE RECHTERPANEEL
+// ==========================================
+
+document.querySelectorAll(".main-tab").forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    // Actieve knop
+    document.querySelectorAll(".main-tab")
+      .forEach(tab => tab.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    // Alle rechterpagina's verbergen
+    document.querySelectorAll(".main-page")
+      .forEach(page => page.classList.remove("active"));
+
+    // Gekozen pagina tonen
+    const page = document.getElementById(
+      "page-" + btn.dataset.page
+    );
+
+    if (page) {
+      page.classList.add("active");
+    }
+
+  });
+
+});

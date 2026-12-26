@@ -116,11 +116,43 @@ function renderRows() {
         </select>
       </td>
 
-      <td>
-        <select data-key="${key}" data-field="shiftRegime">
-          ${shiftOptions}
-        </select>
-      </td>
+    <td>
+ <div class="shift-extra-group">
+
+  ${["FD", "OU"].includes(entry.code) ? `
+    <select data-key="${key}" data-field="shiftRegime">
+      ${shiftOptions}
+    </select>
+  ` : ""}
+
+  ${["FF", "FD", "OU"].includes(entry.code) ? `
+    <div class="extra-options">
+
+      <label class="extra-option">
+        <input
+          type="checkbox"
+          data-key="${key}"
+          data-field="mask"
+          ${entry.mask ? "checked" : ""}
+        >
+        <span>Mask</span>
+      </label>
+
+      <label class="extra-option">
+        <input
+          type="checkbox"
+          data-key="${key}"
+          data-field="lo"
+          ${entry.lo ? "checked" : ""}
+        >
+        <span>L.O.</span>
+      </label>
+
+    </div>
+  ` : ""}
+
+</div>
+</td>
 
       <td>
         <input type="text" data-key="${key}" data-field="hours" value="${entry.hours ?? ""}">
@@ -130,16 +162,7 @@ function renderRows() {
       <td>${res.basisloon ? eur(res.basisloon) : ""}</td>
       <td>${res.ploegenpremie ? eur(res.ploegenpremie) : ""}</td>
 
-      <td>
-        <label>
-          <input type="checkbox" data-key="${key}" data-field="mask" ${entry.mask ? "checked" : ""}>
-          Masker
-        </label>
-        <label>
-          <input type="checkbox" data-key="${key}" data-field="lo" ${entry.lo ? "checked" : ""}>
-          L.O.
-        </label>
-      </td>
+      <td></td>
 
       <td>${res.control}</td>
     `;
