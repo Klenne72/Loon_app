@@ -149,6 +149,16 @@ if (btnReset) {
 
 document.querySelectorAll(".main-tab").forEach(btn => {
 
+  // Admin alleen openen na activering
+if (btn.dataset.page === "admin") {
+
+  const toggle = document.getElementById("adminToggle");
+
+  if (!toggle || !toggle.checked) {
+    return;
+  }
+}
+  
   btn.addEventListener("click", () => {
 
     // Actieve knop
