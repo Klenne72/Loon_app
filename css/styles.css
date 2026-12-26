@@ -491,31 +491,26 @@
 }
 
 /* ==========================================
-   NAVIGATIE RECHTERPANEEL
+   RECHTERPANEEL - PAGINANAVIGATIE
 ========================================== */
 
-.main-tabs {
+/* Alle pagina's standaard verborgen */
+.main #page-payroll,
+.main #page-archive,
+.main #page-admin {
+  display: none;
+}
+
+/* Actieve Payroll-pagina */
+.main #page-payroll.active {
   display: flex;
-  gap: 8px;
-  padding: 10px 12px;
-  background: #fff;
-  border-bottom: 1px solid var(--bd);
+  flex-direction: column;
 }
 
-.main-tab {
-  padding: 9px 18px;
-  border: 1px solid var(--bd);
-  border-radius: 8px;
-  background: #f8fafc;
-  color: var(--txt);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.main-tab.active {
-  background: var(--blue);
-  color: #fff;
-  border-color: var(--blue);
+/* Actieve Archief- en Admin-pagina */
+.main #page-archive.active,
+.main #page-admin.active {
+  display: block;
 }
 
 /* ==========================================
