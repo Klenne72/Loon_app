@@ -143,3 +143,33 @@ if (btnReset) {
 
 })();
 ``
+// ==========================================
+// NAVIGATIE RECHTERPANEEL
+// ==========================================
+
+document.querySelectorAll(".main-tab").forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    // Actieve knop
+    document.querySelectorAll(".main-tab")
+      .forEach(tab => tab.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    // Alle rechterpagina's verbergen
+    document.querySelectorAll(".main-page")
+      .forEach(page => page.classList.remove("active"));
+
+    // Gekozen pagina tonen
+    const page = document.getElementById(
+      "page-" + btn.dataset.page
+    );
+
+    if (page) {
+      page.classList.add("active");
+    }
+
+  });
+
+});
