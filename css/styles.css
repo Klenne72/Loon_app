@@ -261,14 +261,12 @@
   background: #dcfce7;
   color: #166534;
 }
-/* verberg admin smart hours card standaard */
-#adminSmartHoursCard {
-  display: none;
-}
+/* ==========================================
+   SMART HOURS - RECHTER ADMINPAGINA
+========================================== */
 
-/* toon enkel wanneer admin tab actief is */
-#tab-admin.active #adminSmartHoursCard {
-  display: block;
+#page-admin.active #adminSmartHoursCard {
+  display: block !important;
 }
 
 /* TAB VISIBILITY FIX */
