@@ -261,17 +261,46 @@
   <!-- Dit is de balk tussen sidebar en groot paneel-->
 <div class="resizer" id="resizer"></div>
     
-  <!-- MAIN = grote rekenblad dagberekening-->
-    
-  <main class="main">
+<!-- MAIN = rechterpaneel -->
 
-    <button class="btn primary toggle-floating" id="openBtn">⮞</button>
+<main class="main">
 
-    <!-- ==========================================
-     CONTENT - RECHTERPANEEL
-========================================== -->
+  <button class="btn primary toggle-floating" id="openBtn">⮞</button>
 
-<div class="content">
+  <!-- ==========================================
+       NAVIGATIE RECHTERPANEEL
+  ========================================== -->
+
+  <nav class="main-tabs">
+
+    <button
+      type="button"
+      class="main-tab active"
+      data-page="payroll">
+      Payroll
+    </button>
+
+    <button
+      type="button"
+      class="main-tab"
+      data-page="archive">
+      Maandarchief
+    </button>
+
+    <button
+      type="button"
+      class="main-tab"
+      data-page="admin">
+      Admin
+    </button>
+
+  </nav>
+
+  <!-- ==========================================
+       CONTENT - RECHTERPANEEL
+  ========================================== -->
+
+  <div class="content main-page active" id="page-payroll">
 
   <!-- ========================================
        DAGBEREKENING - BOVENSTE GEDEELTE
