@@ -16,10 +16,6 @@ document.querySelectorAll('.tab').forEach(btn => {
     const panel = document.getElementById('tab-' + btn.dataset.tab);
     if (panel) panel.classList.add('active');
 
-    if (btn.dataset.tab === "admin") {
-
-}
-
   };
 });
 
@@ -139,17 +135,17 @@ if (btnReset) {
 
 document.querySelectorAll(".main-tab").forEach(btn => {
 
-  // Admin alleen openen na activering
-if (btn.dataset.page === "admin") {
-
-  const toggle = document.getElementById("adminToggle");
-
-  if (!toggle || !toggle.checked) {
-    return;
-  }
-}
-  
   btn.addEventListener("click", () => {
+
+    // Admin alleen openen na activering
+    if (btn.dataset.page === "admin") {
+
+      const toggle = document.getElementById("adminToggle");
+
+      if (!toggle || !toggle.checked) {
+        return;
+      }
+    }
 
     // Actieve knop
     document.querySelectorAll(".main-tab")
@@ -167,25 +163,24 @@ if (btn.dataset.page === "admin") {
     );
 
     if (page) {
-  page.classList.add("active");
+      page.classList.add("active");
 
-  // Admin-inhoud vernieuwen wanneer Admin rechts opent
-  if (btn.dataset.page === "admin") {
+      // Admin-inhoud vernieuwen
+      if (btn.dataset.page === "admin") {
 
-    if (typeof bindAdminInputs === "function") {
-      bindAdminInputs();
+        if (typeof bindAdminInputs === "function") {
+          bindAdminInputs();
+        }
+
+        if (typeof renderAdminLoonMatrix === "function") {
+          renderAdminLoonMatrix();
+        }
+
+        if (typeof initSmartHoursAdmin === "function") {
+          initSmartHoursAdmin();
+        }
+      }
     }
-
-    if (typeof renderAdminLoonMatrix === "function") {
-      renderAdminLoonMatrix();
-    }
-
-    if (typeof initSmartHoursAdmin === "function") {
-      initSmartHoursAdmin();
-    }
-
-  }
-}
 
   });
 
