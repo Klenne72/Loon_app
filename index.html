@@ -162,95 +162,7 @@
       <!-- ADMIN-TAB -->
       <section class="panel" id="tab-admin">
       
-        <!-- Loonmatrix invoegen-->
-       <div class="card">
-        <h3>Loonmatrix (basis)</h3>
-          <div class="body">
-
-            <div class="matrix-container">
-              <table id="adminLoonMatrixTable" class="matrix-table"></table>
-            </div>
-
-          </div>
-      </div>
-        <!--Indexatie-input knoppen-->
-        <div class="card">
-  <h3>Indexatie</h3>
-
-  <div class="body">
-
-    <div class="index-toolbar">
-
-      <label for="adminIndexFactor">
-        Indexfactor
-      </label>
-
-      <input
-        type="number"
-        id="adminIndexFactor"
-        step="0.01"
-        min="0"
-        value="1.00"
-      >
-<label>Datum</label>
-<input 
-  type="date"
-  id="adminIndexDate"
-
->
-      <button
-        type="button"
-        id="btnSimulate"
-        class="btn"
-      >
-        Simuleer
-      </button>
-
-      <button
-        type="button"
-        id="btnApply"
-        class="btn primary"
-      >
-        Pas toe
-      </button>
-
-      <button
-        type="button"
-        id="btnReset"
-        class="btn ghost"
-      >
-        Reset
-      </button>
-
-    </div>
-
-  </div>
-</div>
-
-        <div class="card">
-  <h3>Indexatiehistoriek</h3>
-
-  <div class="body">
-    <div id="indexHistoryTable"></div>
-  </div>
-</div>
-
-          <!--admin-uren per code -->
-          <div class="card" id="adminSmartHoursCard">
-            <h3>Admin · uren per code</h3>
-            <div class="body">
-              <!--Aanroepen van de tabel-->  
-              <div id="adminSmartHoursValuesTable"></div>
-                  <!--Is de tekst onderaan de tabel-->     
-                  <p class="hint">
-                      Leeg = manueel invullen<br>
-                      Getal = automatisch aantal uren<br>
-                      0 = altijd 0 uren
-                  </p>
-            <!--Afsluiten class=body uren-tabel-->  
-            </div>
-        <!--Afsluiten class=card uren-tabel-->    
-        </div>
+       
       <!--Afluiten ADMIN_TAB-->  
       </section>
     <!--Afsluiten class="side-content-->
@@ -386,6 +298,7 @@
   </div>
 
 </div> <!-- EINDE CONTENT -->
+  
   <!-- ========================================
      MAANDARCHIEF
 ======================================== -->
@@ -405,20 +318,106 @@
 
 
 <!-- ========================================
-     ADMIN PAGINA
+     ADMIN PAGINA - RECHTERPANEEL
 ======================================== -->
 
 <section class="main-page" id="page-admin">
-  <div class="table-card">
-    <div class="table-title">
-      <span>Admin</span>
+
+  <div class="admin-content">
+
+    <!-- PLAATS HIER DE BESTAANDE ADMIN-CARDS -->
+     <!-- Loonmatrix invoegen-->
+       <div class="card">
+        <h3>Loonmatrix (basis)</h3>
+          <div class="body">
+
+            <div class="matrix-container">
+              <table id="adminLoonMatrixTable" class="matrix-table"></table>
+            </div>
+
+          </div>
+      </div>
+        <!--Indexatie-input knoppen-->
+        <div class="card">
+  <h3>Indexatie</h3>
+
+  <div class="body">
+
+    <div class="index-toolbar">
+
+      <label for="adminIndexFactor">
+        Indexfactor
+      </label>
+
+      <input
+        type="number"
+        id="adminIndexFactor"
+        step="0.01"
+        min="0"
+        value="1.00"
+      >
+<label>Datum</label>
+<input 
+  type="date"
+  id="adminIndexDate"
+
+>
+      <button
+        type="button"
+        id="btnSimulate"
+        class="btn"
+      >
+        Simuleer
+      </button>
+
+      <button
+        type="button"
+        id="btnApply"
+        class="btn primary"
+      >
+        Pas toe
+      </button>
+
+      <button
+        type="button"
+        id="btnReset"
+        class="btn ghost"
+      >
+        Reset
+      </button>
+
     </div>
 
-    <div class="archive-placeholder">
-      Hier komt later het volledige
-      Admin-beheer.
-    </div>
   </div>
+</div>
+
+        <div class="card">
+  <h3>Indexatiehistoriek</h3>
+
+  <div class="body">
+    <div id="indexHistoryTable"></div>
+  </div>
+</div>
+
+          <!--admin-uren per code -->
+          <div class="card" id="adminSmartHoursCard">
+            <h3>Admin · uren per code</h3>
+            <div class="body">
+              <!--Aanroepen van de tabel-->  
+              <div id="adminSmartHoursValuesTable"></div>
+                  <!--Is de tekst onderaan de tabel-->     
+                  <p class="hint">
+                      Leeg = manueel invullen<br>
+                      Getal = automatisch aantal uren<br>
+                      0 = altijd 0 uren
+                  </p>
+            <!--Afsluiten class=body uren-tabel-->  
+            </div>
+        <!--Afsluiten class=card uren-tabel-->    
+        </div>
+
+  </div>
+
 </section>
   </main>
 </div>
