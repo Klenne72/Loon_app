@@ -8,15 +8,15 @@
   min-height: 0 !important;
 }
 
-/* =========================================
-   ADMIN SCROLL – DEFINITIEVE FIX
-   ========================================= */
+/* ==========================================
+   SIDEBAR - HOOGTE EN SCROLL
+========================================== */
 
-/* Sidebar structuur */
 .sidebar {
   display: flex !important;
   flex-direction: column !important;
-  height: 100vh !important;
+  height: 100% !important;
+  min-height: 0;
 }
 
 /* ==========================================
