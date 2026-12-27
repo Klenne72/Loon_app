@@ -4,14 +4,6 @@
 
 /* === ADMIN SCROLL FIX (force override) === */
 
-.side-content {
-  flex: 1 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  min-height: 0 !important;
-  max-height: 100% !important;
-}
-
 .panel {
   min-height: 0 !important;
 }
@@ -27,12 +19,16 @@
   height: 100vh !important;
 }
 
-/* Content binnen sidebar */
+/* ==========================================
+   SIDEBAR - SCROLLBARE INHOUD
+========================================== */
+
 .side-content {
   flex: 1 1 auto !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
-  min-height: 0 !important;       /* CRUCIAAL voor flex scroll */
+  min-height: 0 !important;
+  max-height: 100% !important;
 }
 
 /* ==============================
