@@ -373,10 +373,8 @@
    RECHTERPANEEL - PAGINANAVIGATIE
 ========================================== */
 
-/* Alle pagina's standaard verborgen */
-.main #page-payroll,
-.main #page-archive,
-.main #page-admin {
+/* Alle rechterpagina's standaard verbergen */
+.main .main-page {
   display: none;
 }
 
@@ -386,33 +384,16 @@
   flex-direction: column;
 }
 
-/* Actieve Archief- en Admin-pagina */
+/* Actieve Maandarchief- en Admin-pagina */
 .main #page-archive.active,
 .main #page-admin.active {
   display: block;
 }
 
 /* ==========================================
-   RECHTERPANEEL - PAGINAZICHTBAARHEID
+   MAANDARCHIEF EN ADMIN
 ========================================== */
 
-/* Alle rechterpagina's verbergen */
-.main .main-page {
-  display: none;
-}
-
-/* Alleen actieve pagina tonen */
-.main .main-page.active {
-  display: block;
-}
-
-/* Payroll behoudt de 60/40-verdeling */
-.main #page-payroll.active {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Archief en Admin */
 #page-archive,
 #page-admin {
   flex: 1;
@@ -420,6 +401,7 @@
   padding: 12px;
 }
 
+/* Tijdelijke tekst in het maandarchief */
 .archive-placeholder {
   padding: 24px;
   color: var(--mut);
