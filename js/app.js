@@ -16,20 +16,6 @@ document.querySelectorAll('.tab').forEach(btn => {
     const panel = document.getElementById('tab-' + btn.dataset.tab);
     if (panel) panel.classList.add('active');
 
-    if (btn.dataset.tab === "admin") {
-
-  // ✅ uren per code tabel
-  if (typeof initSmartHoursAdmin === "function") {
-    initSmartHoursAdmin();
-  }
-
-  // ✅ loonmatrix tonen
-  if (typeof renderAdminLoonMatrix === "function") {
-    renderAdminLoonMatrix();
-  }
-
-}
-
   };
 });
 
@@ -151,6 +137,16 @@ document.querySelectorAll(".main-tab").forEach(btn => {
 
   btn.addEventListener("click", () => {
 
+    // Admin alleen openen na activering
+    if (btn.dataset.page === "admin") {
+
+      const toggle = document.getElementById("adminToggle");
+
+      if (!toggle || !toggle.checked) {
+        return;
+      }
+    }
+
     // Actieve knop
     document.querySelectorAll(".main-tab")
       .forEach(tab => tab.classList.remove("active"));
@@ -168,6 +164,22 @@ document.querySelectorAll(".main-tab").forEach(btn => {
 
     if (page) {
       page.classList.add("active");
+
+      // Admin-inhoud vernieuwen
+      if (btn.dataset.page === "admin") {
+
+        if (typeof bindAdminInputs === "function") {
+          bindAdminInputs();
+        }
+
+        if (typeof renderAdminLoonMatrix === "function") {
+          renderAdminLoonMatrix();
+        }
+
+        if (typeof initSmartHoursAdmin === "function") {
+          initSmartHoursAdmin();
+        }
+      }
     }
 
   });
