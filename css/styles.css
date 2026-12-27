@@ -251,11 +251,11 @@
 
 /* ==========================================
    SMART HOURS - RECHTER ADMINPAGINA
+========================================== */
 
 #page-admin.active #adminSmartHoursCard {
   display: block !important;
 }
-
 /* TAB VISIBILITY FIX */
 
 .panel {
