@@ -4,12 +4,6 @@
 
 /* === ADMIN SCROLL FIX (force override) === */
 
-.sidebar {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100vh !important;
-}
-
 .side-content {
   flex: 1 !important;
   overflow-y: auto !important;
