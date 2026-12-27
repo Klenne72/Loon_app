@@ -31,101 +31,62 @@
   max-height: 100% !important;
 }
 
-/* ==============================
-   CLICKBARE CELLEN
-============================== */
+/* ==========================================
+   LOONMATRIX - GECONSOLIDEERDE OPMAAK
+========================================== */
 
-.matrix-cell {
-  cursor: pointer;
-  transition: 0.15s;
-}
-
-.matrix-cell:hover {
-  background: #f0f4ff;
-}
-
-.matrix-cell.active-cell {
-  background: #4a6cff;
-  color: white;
-  font-weight: bold;
-}
-
-.matrix-table { width:100%; border-collapse:collapse; }
-.matrix-table td { padding:4px; border-bottom:1px solid #ddd; cursor:pointer; }
-.matrix-table td:hover { background:#eef; }
-
-/* ==============================
-   MATRIX FIX (laatste versie)
-============================== */
-
+/* Matrixcontainer */
 .matrix-container {
   width: 100%;
   display: block;
 }
 
-.matrix-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.65rem;
-}
-
-/* cellen */
-.matrix-table th,
-.matrix-table td {
-  padding: 2px 4px;
-  text-align: center;
-}
-
-/* eerste kolom smal houden */
-.matrix-table td:first-child,
-.matrix-table th:first-child {
-  white-space: nowrap;
-  width: 1%;
-}
-
-/* verwijder "Barema" tekst */
-.matrix-table th:first-child {
-  visibility: hidden;
-}
-/* ==============================
-   LOONMATRIX FINAL FIX
-============================== */
-
-.matrix-container {
-  width: 100%;
-  display: block;
-}
-
+/* Tabel */
 .matrix-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.8rem;
 }
 
-/* cellen */
+/* Kolomkoppen */
 .matrix-table th {
+  padding: 2px 4px;
+  text-align: center;
   font-size: 0.75rem;
 }
+
+/* Cellen */
 .matrix-table td {
   padding: 2px 4px;
   text-align: center;
   font-size: 0.8rem;
-  letter-spacing: 0.2px;   /* iets meer ruimte */
+  letter-spacing: 0.2px;
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
 }
 
-/* eerste kolom (barema) compact */
+/* Eerste kolom: barema */
 .matrix-table th:first-child {
-  visibility: hidden; /* header enkel */
+  visibility: hidden;
+  width: 1%;
+  white-space: nowrap;
 }
+
 .matrix-table td:first-child {
   width: 1%;
   white-space: nowrap;
-  font-weight: 600;   /* 🔥 iets dikker */
+  font-weight: 600;
 }
 
-/* hover + click */
+/* Hover */
+.matrix-table td:hover {
+  background: #eef;
+}
+
+/* Actieve matrixcel */
 .matrix-cell {
   cursor: pointer;
+  transition: 0.15s;
 }
 
 .matrix-cell:hover {
